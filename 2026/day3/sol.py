@@ -30,16 +30,15 @@ def find_squares(grid: Grid, x: int, y: int) -> int:
     
 def count_squares(grid: Grid) -> int:
     result = 0 
-    for point in all_cells(grid):
+    for point in all_trees(grid):
         result += find_squares(grid, *point)
     return result
 
 #part 02
 def all_trees(grid: Grid) -> Iterable[Point]:
-    for i in range(len(grid)):
-        for j in range(len(grid[0])):
-            if grid[i][j]:
-                yield i, j
+    for x, y in all_cells(grid):
+        if grid[x][y]:
+            yield x, y
 
 def count_squares_with_rotation(grid: Grid) -> int:
     if not grid or not grid[0]:
