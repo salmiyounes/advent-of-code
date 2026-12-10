@@ -37,13 +37,13 @@ def _char_at(seed: str, index: int):
 
 def password_for_part_2(seed: str, start: int, length: int) -> str:
     parts: list[str] = []
-    for s in (start, start + 10**14):
-        parts.append("".join(map(_char_at, seed, range(s - 1, s - 1 + length))))
+    for i in range(start - 1, start - 1 + length):
+        parts.append(_char_at(seed, i))
     return "".join(parts)
 
 
 if __name__ == "__main__":
     part01 = password_from_seed("grbnkwpq", 1349, 16)
-    part02 = password_for_part_2("grbnkwpq", 1349, 16)
+    part02 = password_for_part_2("grbnkwpq", 1349 + 10 ** 14, 16)
     print(f"Part 01: {part01}")
     print(f"Part 02: {part02}")
